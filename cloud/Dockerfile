@@ -1,7 +1,7 @@
 # The cloud peer for the experiment harness: the same code that runs in
 # Lambda, serving plain HTTP against DynamoDB Local. Built from the repo root:
 #   docker build -t holdfast-cloud:dev -f cloud/Dockerfile .
-FROM golang:1.27.3-trixie@sha256:c65ecfe613b539ac74c62a4c3b2c27e8f8a6076384c8f27e8a3c0f3be17cc385 AS build
+FROM golang:1.27.3-trixie@sha256:af1bfc2614ebb1dbd31af514b78740fd678850e76498762b425ecee4c5c6ea80 AS build
 WORKDIR /src
 COPY go.mod ./
 COPY internal ./internal
@@ -11,7 +11,7 @@ RUN go mod download
 COPY cloud/*.go ./
 RUN CGO_ENABLED=0 go build -tags lambda.norpc -trimpath -ldflags="-s -w" -o /out/cloud .
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 # iproute2 for tc netem, so the harness can impair the relay's mesh link
 # like any node's; the peer itself runs unprivileged.
 # upgrade takes the trixie-security fixes newer than the pinned base; the
