@@ -94,7 +94,7 @@ services:
     volumes:
       - ./obs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
   grafana:
-    image: grafana/grafana:13.3.0@sha256:488984b716c0862639f91a698adbe2862677a5a07bad42da5f03f3030883b205
+    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
     profiles: [obs]
     container_name: hf-grafana
     ports: ["127.0.0.1:3000:3000"]
